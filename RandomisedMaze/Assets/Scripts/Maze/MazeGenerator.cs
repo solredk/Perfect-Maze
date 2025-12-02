@@ -7,7 +7,7 @@ public class MazeGenerator : MonoBehaviour
     private int height;
     private MazeCell[,] grid;
 
-    public MazeGenerator(int width, int height)
+    public void Init(int width, int height)
     {
         this.width = width;
         this.height = height;
