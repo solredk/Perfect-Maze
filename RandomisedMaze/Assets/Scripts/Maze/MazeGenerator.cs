@@ -1,98 +1,89 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 
 public class MazeGenerator : MonoBehaviour
 {
     private int width;
     private int height;
-    private MazeCell[,] grid;
+    private int[,] grid;
 
-    public void Init(int width, int height)
+    public int[,] GenerateMaze(int width, int height)
     {
-        this.width = width;
-        this.height = height;
+        this.width = width | 1;
+        this.height = height | 1;
 
-        grid = new MazeCell[width, height];
+        grid = new int[this.width, this.height];
 
-        for (int x = 0; x < width; x++)
-            for (int y = 0; y < height; y++)
-                grid[x, y] = new MazeCell();
-    }
+        for (int x = 0; x < this.width; x++)
+            for (int y = 0; y < this.height; y++)
+                grid[x, y] = 1;
 
-    public MazeCell[,] Generate()
-    {
-        DFS(0, 0);
+        CarvePaths(1, 1);
+
+        grid[1, 1] = 2;
+        grid[this.width - 2, this.height - 2] = 3;
+
         return grid;
     }
 
-    private void DFS(int x, int y)
+    private void CarvePaths(int startX, int startY)
     {
-        grid[x, y].visited = true;
+        Stack<Vector2Int> stack = new Stack<Vector2Int>();
+        stack.Push(new Vector2Int(startX, startY));
 
-        foreach (Vector2Int dir in ShuffleDirections())
+        while (stack.Count > 0)
         {
-            int nx = x + dir.x;
-            int ny = y + dir.y;
+            Vector2Int current = stack.Peek(); 
+            int x = current.x;
+            int y = current.y;
 
-            if (IsInside(nx, ny) && !grid[nx, ny].visited)
+            List<Vector2Int> dirs = new List<Vector2Int>()
+        {
+            new Vector2Int(0, 2),
+            new Vector2Int(0, -2),
+            new Vector2Int(2, 0),
+            new Vector2Int(-2, 0)
+        };
+
+            ShuffleDirections(dirs);
+
+            bool carved = false;
+
+            foreach (var dir in dirs)
             {
-                RemoveWallBetween(x, y, nx, ny);
-                DFS(nx, ny);
+                int nx = x + dir.x;
+                int ny = y + dir.y;
+
+                if (IsInsideGrid(nx, ny) && grid[nx, ny] == 1)
+                {
+                    grid[x + dir.x / 2, y + dir.y / 2] = 0;
+                    grid[nx, ny] = 0; // cel vrij maken
+                    stack.Push(new Vector2Int(nx, ny));
+                    carved = true;
+                    break; 
+                }
+            }
+
+            if (!carved)
+            {
+                stack.Pop();
             }
         }
     }
 
-    private void RemoveWallBetween(int x, int y, int nx, int ny)
+    private bool IsInsideGrid(int x, int y)
     {
-        if (nx == x && ny == y + 1) // north
-        {
-            grid[x, y].north = false;
-            grid[nx, ny].south = false;
-        }
-        else if (nx == x && ny == y - 1) // south
-        {
-            grid[x, y].south = false;
-            grid[nx, ny].north = false;
-        }
-        else if (nx == x + 1 && ny == y) // east
-        {
-            grid[x, y].east = false;
-            grid[nx, ny].west = false;
-        }
-        else if (nx == x - 1 && ny == y) // west
-        {
-            grid[x, y].west = false;
-            grid[nx, ny].east = false;
-        }
+        return x > 0 && y > 0 && x < width - 1 && y < height - 1;
     }
 
-    private bool IsInside(int x, int y)
+    private void ShuffleDirections(List<Vector2Int> list)
     {
-        return x >= 0 && y >= 0 && x < width && y < height;
-    }
-
-    private List<Vector2Int> ShuffleDirections()
-    {
-        // the 4 possible directions (N, S, E, W)
-        List<Vector2Int> directions = new List<Vector2Int>
-    {
-        new Vector2Int(0, 1),   // north
-        new Vector2Int(0, -1),  // south
-        new Vector2Int(1, 0),   // east
-        new Vector2Int(-1, 0)   // West
-    };
-
-        for (int i = 0; i < directions.Count; i++)
+        for (int i = 0; i < list.Count; i++)
         {
-            int randomIndex = Random.Range(i, directions.Count);
-
-            // switch curent direction with random direction
-            Vector2Int temp = directions[i];
-            directions[i] = directions[randomIndex];
-            directions[randomIndex] = temp;
+            int rnd = Random.Range(i, list.Count);
+            var temp = list[i];
+            list[i] = list[rnd];
+            list[rnd] = temp;
         }
-
-        return directions;
     }
-
 }

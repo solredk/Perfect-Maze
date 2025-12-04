@@ -17,8 +17,8 @@ public class MazeRenderer : MonoBehaviour
 
     public void RenderMaze(int width, int height)
     {
-        generator.Init(width, height);
-        MazeCell[,] maze = generator.Generate();
+        //generator.Init(width, height);
+        //MazeCell[,] maze = generator.Generate();
 
         // remove old walls
         foreach (Transform child in transform)
@@ -31,23 +31,23 @@ public class MazeRenderer : MonoBehaviour
             {
                 Vector3 cellPos = new Vector3(x * cellSize, y * cellSize, 0);
 
-                MazeCell cell = maze[x, y];
+                //MazeCell cell = maze[x, y];
 
-                // north
-                if (cell.north)
-                    SpawnWall(cellPos + new Vector3(0, cellSize / 2, 0));
+                //// north
+                //if (cell.north)
+                //    SpawnWall(cellPos + new Vector3(0, cellSize / 2, 0));
 
-                // south
-                if (cell.south)
-                    SpawnWall(cellPos + new Vector3(0, -cellSize / 2, 0));
+                //// south
+                //if (cell.south)
+                //    SpawnWall(cellPos + new Vector3(0, -cellSize / 2, 0));
 
-                // east
-                if (cell.east)
-                    SpawnWall(cellPos + new Vector3(cellSize / 2, 0, 0), 90);
+                //// east
+                //if (cell.east)
+                //    SpawnWall(cellPos + new Vector3(cellSize / 2, 0, 0), 90);
 
-                // west
-                if (cell.west)
-                    SpawnWall(cellPos + new Vector3(-cellSize / 2, 0, 0), 90);
+                //// west
+                //if (cell.west)
+                //    SpawnWall(cellPos + new Vector3(-cellSize / 2, 0, 0), 90);
             }
         }
     }

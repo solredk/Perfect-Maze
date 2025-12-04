@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class TestMaze2D : MonoBehaviour
 {
-    public MazeRenderer renderer;
+    public MazeTilemapRenderer r;
 
     void Start()
     {
-        renderer.RenderMaze(10, 10);
+        r.RenderMaze(10, 10);
     }
 }

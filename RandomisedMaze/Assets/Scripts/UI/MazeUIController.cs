@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class MazeUIController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private MazeTilemapRenderer mazeTilemapRenderer;
+    [SerializeField] private int mazeWidth = 21;
+    [SerializeField] private int mazeHeight = 21;
+    private void Start()
     {
-        
+        GenerateNewMaze();
     }
-
-    // Update is called once per frame
-    void Update()
+    public void GenerateNewMaze()
     {
-        
+        mazeTilemapRenderer.RenderMaze(mazeWidth, mazeHeight);
     }
 }

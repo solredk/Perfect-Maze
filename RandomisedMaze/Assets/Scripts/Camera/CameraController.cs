@@ -8,24 +8,24 @@ public class CameraController : MonoBehaviour
     [SerializeField] private int mazeWidth = 10;
     [SerializeField] private int mazeHeight = 10;
     [SerializeField] private float padding = 1f;
-    
+
     private Camera cam;
-    
+
     void Start()
     {
         cam = GetComponent<Camera>();
         AdjustCamera();
     }
 
-    private void AdjustCamera()
+    public void AdjustCamera()
     {
-        // calculate where the middle of the maze is
+        // Zet de camera in het midden van de maze
         Vector3 center = new Vector3((mazeWidth - 1) * cellSize / 2f, (mazeHeight - 1) * cellSize / 2f, -10f);
         cam.transform.position = center;
 
-        
+        // Bereken orthographicSize op basis van hoogte en breedte
         float verticalSize = (mazeHeight * cellSize) / 2f + padding;
-        float horizontalSize = (mazeWidth * cellSize) / 2f / cam.aspect + padding;
+        float horizontalSize = ((mazeWidth * cellSize) / 2f + padding) / cam.aspect;
 
         cam.orthographicSize = Mathf.Max(verticalSize, horizontalSize);
     }
