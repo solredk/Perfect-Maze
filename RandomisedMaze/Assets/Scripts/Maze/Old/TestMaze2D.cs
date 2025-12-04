@@ -6,6 +6,6 @@ public class TestMaze2D : MonoBehaviour
 
     void Start()
     {
-        r.RenderMaze(10, 10);
+
     }
 }

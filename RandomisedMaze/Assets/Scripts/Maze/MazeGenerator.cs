@@ -57,7 +57,7 @@ public class MazeGenerator : MonoBehaviour
                 if (IsInsideGrid(nx, ny) && grid[nx, ny] == 1)
                 {
                     grid[x + dir.x / 2, y + dir.y / 2] = 0;
-                    grid[nx, ny] = 0; // cel vrij maken
+                    grid[nx, ny] = 0; 
                     stack.Push(new Vector2Int(nx, ny));
                     carved = true;
                     break; 

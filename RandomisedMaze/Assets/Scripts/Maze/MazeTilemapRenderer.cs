@@ -19,6 +19,7 @@ public class MazeTilemapRenderer : MonoBehaviour
     [SerializeField] private TileBase startTile;  // 2
     [SerializeField] private TileBase endTile;    // 3
 
+    [Header("Camera")]
     [SerializeField] private CameraController cameraController;
 
     private MazeGenerator generator;
@@ -52,10 +53,14 @@ public class MazeTilemapRenderer : MonoBehaviour
                         tilemap.SetTile(pos, wallTile);
                         break;
                     case 2:
-                        startPoint.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
-                        player.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
+                        if (startPoint != null && player != null)
+                        {
+                            startPoint.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
+                            player.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
+                        }
                         break;
                     case 3:
+                        if (endPoint != null)
                         endPoint.transform.position = new Vector3(x + 0.5f, y + 0.5f, 0);
                         break;
                 }
