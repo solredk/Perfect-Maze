@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 10x10
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -264,8 +264,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 173881241}
-  - component: {fileID: 173881243}
-  - component: {fileID: 173881240}
   - component: {fileID: 173881239}
   - component: {fileID: 173881242}
   - component: {fileID: 173881244}
@@ -291,20 +289,6 @@ MonoBehaviour:
   mazeTilemapRenderer: {fileID: 173881244}
   mazeWidth: 50
   mazeHeight: 50
---- !u!114 &173881240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 173881238}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 552a745ace5b6e34dac61dfae6f8ad52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MazeRenderer
-  wallPrefab: {fileID: 4571152137953319410, guid: ed6f05af58ae7ae42af2e446b8ce66e0, type: 3}
-  cellSize: 1
 --- !u!4 &173881241
 Transform:
   m_ObjectHideFlags: 0
@@ -332,19 +316,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08d58895884311d488285c38d18bc97b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeGenerator
---- !u!114 &173881243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 173881238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1982833cb357b80468d6c32138a5d45a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestMaze2D
-  r: {fileID: 173881244}
 --- !u!114 &173881244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -360,11 +331,12 @@ MonoBehaviour:
   tilemap: {fileID: 1462213350}
   player: {fileID: 928438796}
   endPoint: {fileID: 606914971}
-  startpoint: {fileID: 769606673}
+  startPoint: {fileID: 769606673}
   floorTile: {fileID: 0}
   wallTile: {fileID: 11400000, guid: 10ae7072c6b52734c8cddaeafc7aae4b, type: 2}
   startTile: {fileID: 11400000, guid: 6d1b6e55fcfa26a4d9db4ea7d9c8f085, type: 2}
   endTile: {fileID: 11400000, guid: a081e0f4eb0a1ee499208a2a32db2c3b, type: 2}
+  cameraController: {fileID: 519420033}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,8 +490,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   mazeTransform: {fileID: 1462213352}
   cellSize: 1
-  mazeWidth: 50
-  mazeHeight: 50
   padding: 0
 --- !u!114 &519420034
 MonoBehaviour:
@@ -750,7 +720,7 @@ GameObject:
   - component: {fileID: 781246242}
   - component: {fileID: 781246241}
   m_Layer: 5
-  m_Name: Button
+  m_Name: 10x10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -773,8 +743,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 302, y: -179}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 800, y: -429}
+  m_SizeDelta: {x: 240, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &781246241
 MonoBehaviour:
@@ -1214,7 +1184,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3

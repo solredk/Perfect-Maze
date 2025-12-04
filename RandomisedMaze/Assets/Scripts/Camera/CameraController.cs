@@ -1,32 +1,43 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
     [SerializeField] private Transform mazeTransform;
 
     [SerializeField] private float cellSize = 1f;
-    [SerializeField] private int mazeWidth = 10;
-    [SerializeField] private int mazeHeight = 10;
-    [SerializeField] private float padding = 1f;
+    [SerializeField] private float padding = 2f;
 
     private Camera cam;
 
     void Start()
     {
         cam = GetComponent<Camera>();
-        AdjustCamera();
     }
 
-    public void AdjustCamera()
+    public void AdjustCameraToMaze(int mazeWidth, int mazeHeight)
     {
-        // Zet de camera in het midden van de maze
-        Vector3 center = new Vector3((mazeWidth - 1) * cellSize / 2f, (mazeHeight - 1) * cellSize / 2f, -10f);
-        cam.transform.position = center;
 
-        // Bereken orthographicSize op basis van hoogte en breedte
-        float verticalSize = (mazeHeight * cellSize) / 2f + padding;
-        float horizontalSize = ((mazeWidth * cellSize) / 2f + padding) / cam.aspect;
+        float centerX = (mazeWidth * cellSize) / 2f;
+        float centerY = (mazeHeight * cellSize) / 2f;
+        transform.position = new Vector3(centerX, centerY, -10f);
 
-        cam.orthographicSize = Mathf.Max(verticalSize, horizontalSize);
+
+        float mazeWorldWidth = mazeWidth * cellSize;
+        float mazeWorldHeight = mazeHeight * cellSize;
+
+        float screenAspect = (float)Screen.width / Screen.height;
+        float mazeAspect = mazeWorldWidth / mazeWorldHeight;
+
+        if (mazeAspect > screenAspect)
+        {
+
+            cam.orthographicSize = (mazeWorldWidth / 2f) / screenAspect + padding;
+        }
+        else
+        {
+
+            cam.orthographicSize = mazeWorldHeight / 2f + padding;
+        }
     }
+
 }

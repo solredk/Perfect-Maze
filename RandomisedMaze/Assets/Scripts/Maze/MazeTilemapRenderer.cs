@@ -19,6 +19,8 @@ public class MazeTilemapRenderer : MonoBehaviour
     [SerializeField] private TileBase startTile;  // 2
     [SerializeField] private TileBase endTile;    // 3
 
+    [SerializeField] private CameraController cameraController;
+
     private MazeGenerator generator;
 
     private void Awake()
@@ -34,7 +36,7 @@ public class MazeTilemapRenderer : MonoBehaviour
         tilemap.ClearAllTiles();
 
         int[,] maze = generator.GenerateMaze(width, height);
-
+        cameraController.AdjustCameraToMaze(width, height);
         for (int x = 0; x < maze.GetLength(0); x++)
         {
             for (int y = 0; y < maze.GetLength(1); y++)
