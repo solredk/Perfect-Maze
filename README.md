@@ -1,3 +1,6 @@
+Play Link
+https://sollot.itch.io/infinite-maze
+
 Description
 
 This project is a maze generator and maze game with two modes:
