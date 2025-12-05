@@ -49,7 +49,7 @@ public class MazeGenerator : MonoBehaviour
 
             bool carved = false;
 
-            foreach (var dir in dirs)
+            foreach (Vector2Int dir in dirs)
             {
                 int nx = x + dir.x;
                 int ny = y + dir.y;
@@ -81,7 +81,7 @@ public class MazeGenerator : MonoBehaviour
         for (int i = 0; i < list.Count; i++)
         {
             int rnd = Random.Range(i, list.Count);
-            var temp = list[i];
+            Vector2Int temp = list[i];
             list[i] = list[rnd];
             list[rnd] = temp;
         }
